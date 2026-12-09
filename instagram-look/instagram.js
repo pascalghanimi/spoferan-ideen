@@ -20,7 +20,8 @@ const articles = {
 };
 const looks = [
   ['Dunkler Verlauf', '01-dunkler-verlauf'],
-  ['Rot-Grün', '02-rot-gruen'],
+  ['Rot-Grün vertikal', '02-rot-gruen'],
+  ['Rot links, Grün rechts', '06-rot-gruen-horizontal'],
   ['Fotofinish', '03-fotofinish'],
   ['Rahmen', '04-rahmen'],
   ['Schräge', '05-schraege'],
