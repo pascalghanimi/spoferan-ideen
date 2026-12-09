@@ -21,10 +21,10 @@ const articles = {
 const looks = [
   ['Dunkler Verlauf', '01-dunkler-verlauf'],
   ['Rot-Grün vertikal', '02-rot-gruen'],
-  ['Rot links, Grün rechts', '06-rot-gruen-horizontal'],
   ['Fotofinish', '03-fotofinish'],
   ['Rahmen', '04-rahmen'],
   ['Schräge', '05-schraege'],
+  ['Rot links, Grün rechts', '06-rot-gruen-horizontal'],
 ];
 const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>';
 
