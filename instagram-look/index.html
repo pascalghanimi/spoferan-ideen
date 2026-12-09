@@ -14,64 +14,86 @@
   <script src="instagram.js" defer></script>
 </head>
 <body class="ig-page">
-  <header class="ig-bar">
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="grid"></div></div>
+
+  <header class="bar">
     <a class="brand" href="../">SPOFERAN</a>
-    <nav aria-label="Seitennavigation">
-      <a href="#storys">Story-Looks</a>
-      <a href="#buffer">Buffer</a>
+    <nav class="ig-nav" aria-label="Seitennavigation">
+      <a href="#storys">Storys</a>
+      <a href="#planen">Planen</a>
+      <a href="../">Konzeptseite</a>
     </nav>
   </header>
 
-  <main>
-    <header class="ig-hero">
-      <a class="back" href="../">← Zur Konzeptseite</a>
-      <h1>Ideen für den <span>Instagram-Look</span></h1>
-      <p>Fünf Story-Layouts für drei Magazinartikel. Wähle einen Artikel und öffne die Entwürfe in voller Größe.</p>
-    </header>
+  <main class="ig-main">
+    <section class="ig-hero">
+      <h1>Magazin als <span class="grad">Instagram-Story</span></h1>
+      <p>Fünf Looks für denselben Artikel. Den Link zum Artikel trägt der Sticker.</p>
+    </section>
 
-    <section id="storys" aria-labelledby="story-heading">
-      <div class="topics" role="group" aria-label="Artikel auswählen">
-        <button type="button" aria-pressed="true" data-topic="valencia">Valencia Marathon</button>
-        <button type="button" aria-pressed="false" data-topic="nordsee">EWE Nordseelauf</button>
-        <button type="button" aria-pressed="false" data-topic="hochkoenig">Everesting Hochkönig</button>
+    <section id="storys" class="ig-section" aria-labelledby="story-heading">
+      <div class="ig-switch" role="group" aria-label="Artikel auswählen">
+        <button type="button" aria-pressed="true" data-topic="valencia">Valencia</button>
+        <button type="button" aria-pressed="false" data-topic="nordsee">Nordseelauf</button>
+        <button type="button" aria-pressed="false" data-topic="hochkoenig">Hochkönig</button>
       </div>
-      <div class="story-heading">
+
+      <div class="ig-head">
         <h2 id="story-heading" aria-live="polite">Zur Halbzeit auf Kurs für eine Million Euro</h2>
-        <a id="article" href="https://spoferan.com/magazine/valencia-marathon-2026-ergebnisse-alina-reh-esther-pfeiffer">Rennbericht lesen</a>
+        <a id="article" href="https://spoferan.com/magazine/valencia-marathon-2026-ergebnisse-alina-reh-esther-pfeiffer">Artikel ansehen →</a>
       </div>
-      <div class="story-grid" id="gallery"></div>
-      <noscript><p>Aktiviere JavaScript, um die Story-Looks zu vergleichen. <a href="bilder/valencia/01-dunkler-verlauf.webp">Valencia-Entwurf öffnen</a></p></noscript>
+
+      <div class="looks" id="gallery"></div>
+      <p class="ig-hint"><span class="mini-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>Link</span> Das ist der Link-Sticker. Den setzen wir beim Planen in der Meta Business Suite.</p>
+      <noscript><p>Aktiviere JavaScript, um die Looks zu vergleichen. <a href="bilder/valencia/01-dunkler-verlauf.webp">Valencia-Entwurf öffnen</a></p></noscript>
     </section>
 
-    <section id="buffer" class="ig-buffer" aria-labelledby="buffer-heading">
-      <h2 id="buffer-heading">Instagram-Storys mit Buffer planen</h2>
-      <p class="buffer-summary">Für Magazin-Teaser mit klickbarem Artikel-Link empfehlen wir <strong>„Notify Me“</strong>. Buffer erinnert zum geplanten Zeitpunkt. Den Link-Sticker setzt du in der Instagram-App und veröffentlichst dort.</p>
-      <div class="publish-options">
-        <article>
-          <h3>Automatisch veröffentlichen</h3>
-          <p>Für einfache Bild- oder Video-Storys. Text, der bereits im Bild steht, kann mit veröffentlicht werden. Voraussetzung ist ein verbundenes professionelles Instagram-Konto. Für SPOFERAN bietet sich der Typ <strong>Business</strong> an.</p>
+    <section id="planen" class="ig-section" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Planen mit der Meta Business Suite</h2>
+      <p class="ig-lead">Wir planen die Storys in der Meta Business Suite. Link-Sticker und alles andere stellen wir dort ein, die Meta Business Suite veröffentlicht zur geplanten Zeit.</p>
+
+      <div class="plan-grid">
+      <div class="ways">
+        <article class="way">
+          <p class="way-tag auto">So läuft es</p>
+          <h3>Einmal einplanen, die Meta Business Suite postet</h3>
+          <ol class="flow">
+            <li>Hochladen</li>
+            <li>Link-Sticker</li>
+            <li>Uhrzeit</li>
+            <li>geht live</li>
+          </ol>
         </article>
-        <article>
-          <h3>Mit Link-Sticker planen</h3>
-          <p>Story und Artikel-Link in Buffer vorbereiten und <strong>„Notify Me“</strong> auswählen. Beim Öffnen der Erinnerung in der Buffer-App setzt du den Sticker in Instagram. Der klickbare Link erfordert diesen Schritt auch mit Business-Konto.</p>
+        <article class="way">
+          <p class="way-tag hand">Gut zu wissen</p>
+          <h3>Ein paar Minuten Handarbeit</h3>
+          <ul class="facts">
+            <li>Hochladen und Planen dauert nur ein paar Minuten.</li>
+            <li>Bis zu 10 Bilder oder Videos in einem Durchgang.</li>
+            <li>Nicht vollautomatisch: Link-Sticker setzen wir in der Meta Business Suite von Hand.</li>
+          </ul>
         </article>
       </div>
-      <p class="buffer-sources">Der kostenlose Tarif umfasst bis zu drei Kanäle und zehn gleichzeitig geplante Beiträge pro Kanal. <a href="https://buffer.com/pricing">Buffer-Tarife</a> · <a href="https://support.buffer.com/articles/scheduling-instagram-posts-reels-stories-and-notifications-3XA98S9Q5p">Story-Planung</a> · <a href="https://support.buffer.com/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu">Instagram-Konto verbinden</a></p>
+        <figure class="live">
+          <img src="bilder/live-test-valencia.webp" width="511" height="905" alt="Live-Story auf Instagram: Valencia-Entwurf mit Link-Sticker „Artikel hier“" loading="lazy">
+          <figcaption><span class="live-dot" aria-hidden="true"></span>Live getestet: Story mit Link-Sticker aus der Business Suite</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <footer>Bildnachweis · SPOFERAN | Symbolbild (KI-generiert)</footer>
+    <footer class="ig-foot">Bilder: SPOFERAN | Symbolbild (KI-generiert)</footer>
   </main>
 
   <dialog id="preview" aria-labelledby="preview-title">
-    <div class="preview-bar">
+    <div class="pv-top">
       <p id="preview-title"></p>
-      <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
+      <form method="dialog"><button type="submit" class="pv-btn" aria-label="Schließen">✕</button></form>
     </div>
-    <img id="preview-image" alt="" width="1080" height="1920">
-    <div class="preview-nav">
-      <button type="button" id="previous" aria-label="Vorheriger Story-Look">←</button>
-      <a id="original" target="_blank" rel="noopener">Bild in voller Auflösung öffnen</a>
-      <button type="button" id="next" aria-label="Nächster Story-Look">→</button>
+    <div id="preview-shot"></div>
+    <div class="pv-nav">
+      <button type="button" class="pv-btn" id="previous" aria-label="Vorheriger Look">←</button>
+      <span id="preview-count"></span>
+      <button type="button" class="pv-btn" id="next" aria-label="Nächster Look">→</button>
     </div>
   </dialog>
 </body>

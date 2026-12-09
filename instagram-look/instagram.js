@@ -25,6 +25,7 @@ const looks = [
   ['Rahmen', '04-rahmen'],
   ['Schräge', '05-schraege'],
 ];
+const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>';
 
 const topicButtons = [...document.querySelectorAll('[data-topic]')];
 const gallery = document.querySelector('#gallery');
@@ -32,22 +33,42 @@ const heading = document.querySelector('#story-heading');
 const articleLink = document.querySelector('#article');
 const preview = document.querySelector('#preview');
 const previewTitle = document.querySelector('#preview-title');
-const previewImage = document.querySelector('#preview-image');
-const original = document.querySelector('#original');
+const previewShot = document.querySelector('#preview-shot');
+const previewCount = document.querySelector('#preview-count');
 let topic = 'valencia';
 let visibleIndex = 0;
 
-function imagePath(index) {
-  return `bilder/${topic}/${looks[index][1]}.webp`;
+const imagePath = (index) => `bilder/${topic}/${looks[index][1]}.webp`;
+
+// Story-Bild mit angedeuteter Instagram-Oberfläche und Link-Sticker
+function buildShot(index) {
+  const article = articles[topic];
+  const shot = document.createElement('div');
+  shot.className = 'shot';
+  const image = new Image(1080, 1920);
+  image.src = imagePath(index);
+  image.alt = `${article.name} · ${looks[index][0]} · ${article.headline}`;
+  image.decoding = 'async';
+  const ui = document.createElement('span');
+  ui.className = 'shot-ui';
+  ui.setAttribute('aria-hidden', 'true');
+  ui.innerHTML = '<span class="shot-bar"></span><span class="shot-acc"><i>S</i>spoferan <small>1 Std.</small></span>';
+  const sticker = document.createElement('span');
+  sticker.className = 'sticker';
+  sticker.setAttribute('aria-hidden', 'true');
+  sticker.innerHTML = LINK_ICON;
+  const label = document.createElement('span');
+  label.textContent = article.sticker;
+  sticker.append(label);
+  shot.append(image, ui, sticker);
+  return shot;
 }
 
 function showImage(index) {
   visibleIndex = (index + looks.length) % looks.length;
-  const [name] = looks[visibleIndex];
-  previewTitle.textContent = name;
-  previewImage.src = imagePath(visibleIndex);
-  previewImage.alt = `${articles[topic].headline} · ${name}`;
-  original.href = previewImage.src;
+  previewTitle.textContent = looks[visibleIndex][0];
+  previewCount.textContent = `${visibleIndex + 1} / ${looks.length}`;
+  previewShot.replaceChildren(buildShot(visibleIndex));
 }
 
 function showTopic(key) {
@@ -55,29 +76,27 @@ function showTopic(key) {
   const article = articles[key];
   heading.textContent = article.headline;
   articleLink.href = article.link;
-  articleLink.textContent = article.sticker;
   topicButtons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.topic === key));
 
   gallery.replaceChildren(...looks.map(([name], index) => {
     const figure = document.createElement('figure');
-    const link = document.createElement('a');
-    const image = new Image(1080, 1920);
+    figure.className = 'look';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'look-open';
+    open.setAttribute('aria-label', `${name} groß ansehen`);
+    open.append(buildShot(index));
+    open.addEventListener('click', () => {
+      showImage(index);
+      if (preview.showModal) preview.showModal();
+      else window.open(imagePath(index), '_blank', 'noopener');
+    });
     const caption = document.createElement('figcaption');
     caption.textContent = name;
-    image.alt = `${article.name} · ${name} · ${article.headline}`;
-    image.src = imagePath(index);
-    link.href = image.src;
-    link.setAttribute('aria-label', `${name} in voller Größe ansehen`);
-    link.append(image);
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || !preview.showModal) return;
-      event.preventDefault();
-      showImage(index);
-      preview.showModal();
-    });
-    figure.append(link, caption);
+    figure.append(open, caption);
     return figure;
   }));
+  gallery.scrollLeft = 0;
 }
 
 topicButtons.forEach((button) => button.addEventListener('click', () => showTopic(button.dataset.topic)));
@@ -87,4 +106,6 @@ preview.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') showImage(visibleIndex - 1);
   if (event.key === 'ArrowRight') showImage(visibleIndex + 1);
 });
+// Klick neben die Vorschau schließt sie
+preview.addEventListener('click', (event) => { if (event.target === preview) preview.close(); });
 showTopic(topic);
