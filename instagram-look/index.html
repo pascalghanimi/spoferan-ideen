@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Instagram-Look · SPOFERAN Ideen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="instagram.css">
+  <script src="instagram.js" defer></script>
+</head>
+<body class="ig-page">
+  <header class="ig-bar">
+    <a class="brand" href="../">SPOFERAN</a>
+    <nav aria-label="Seitennavigation">
+      <a href="#storys">Story-Looks</a>
+      <a href="#buffer">Buffer</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="ig-hero">
+      <a class="back" href="../">← Zur Konzeptseite</a>
+      <h1>Ideen für den <span>Instagram-Look</span></h1>
+      <p>Fünf Story-Layouts für drei Magazinartikel. Wähle einen Artikel und öffne die Entwürfe in voller Größe.</p>
+    </header>
+
+    <section id="storys" aria-labelledby="story-heading">
+      <div class="topics" role="group" aria-label="Artikel auswählen">
+        <button type="button" aria-pressed="true" data-topic="valencia">Valencia Marathon</button>
+        <button type="button" aria-pressed="false" data-topic="nordsee">EWE Nordseelauf</button>
+        <button type="button" aria-pressed="false" data-topic="hochkoenig">Everesting Hochkönig</button>
+      </div>
+      <div class="story-heading">
+        <h2 id="story-heading" aria-live="polite">Zur Halbzeit auf Kurs für eine Million Euro</h2>
+        <a id="article" href="https://spoferan.com/magazine/valencia-marathon-2026-ergebnisse-alina-reh-esther-pfeiffer">Rennbericht lesen</a>
+      </div>
+      <div class="story-grid" id="gallery"></div>
+      <noscript><p>Aktiviere JavaScript, um die Story-Looks zu vergleichen. <a href="bilder/valencia/01-dunkler-verlauf.webp">Valencia-Entwurf öffnen</a></p></noscript>
+    </section>
+
+    <section id="buffer" class="ig-buffer" aria-labelledby="buffer-heading">
+      <h2 id="buffer-heading">Instagram-Storys mit Buffer planen</h2>
+      <p class="buffer-summary">Für Magazin-Teaser mit klickbarem Artikel-Link empfehlen wir <strong>„Notify Me“</strong>. Buffer erinnert zum geplanten Zeitpunkt. Den Link-Sticker setzt du in der Instagram-App und veröffentlichst dort.</p>
+      <div class="publish-options">
+        <article>
+          <h3>Automatisch veröffentlichen</h3>
+          <p>Für einfache Bild- oder Video-Storys. Text, der bereits im Bild steht, kann mit veröffentlicht werden. Voraussetzung ist ein verbundenes professionelles Instagram-Konto. Für SPOFERAN bietet sich der Typ <strong>Business</strong> an.</p>
+        </article>
+        <article>
+          <h3>Mit Link-Sticker planen</h3>
+          <p>Story und Artikel-Link in Buffer vorbereiten und <strong>„Notify Me“</strong> auswählen. Beim Öffnen der Erinnerung in der Buffer-App setzt du den Sticker in Instagram. Der klickbare Link erfordert diesen Schritt auch mit Business-Konto.</p>
+        </article>
+      </div>
+      <p class="buffer-sources">Der kostenlose Tarif umfasst bis zu drei Kanäle und zehn gleichzeitig geplante Beiträge pro Kanal. <a href="https://buffer.com/pricing">Buffer-Tarife</a> · <a href="https://support.buffer.com/articles/scheduling-instagram-posts-reels-stories-and-notifications-3XA98S9Q5p">Story-Planung</a> · <a href="https://support.buffer.com/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu">Instagram-Konto verbinden</a></p>
+    </section>
+
+    <footer>Bildnachweis · SPOFERAN | Symbolbild (KI-generiert)</footer>
+  </main>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <p id="preview-title"></p>
+      <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
+    </div>
+    <img id="preview-image" alt="" width="1080" height="1920">
+    <div class="preview-nav">
+      <button type="button" id="previous" aria-label="Vorheriger Story-Look">←</button>
+      <a id="original" target="_blank" rel="noopener">Bild in voller Auflösung öffnen</a>
+      <button type="button" id="next" aria-label="Nächster Story-Look">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

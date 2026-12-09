@@ -1,0 +1,76 @@
+html:has(.ig-page) { scroll-snap-type: none; }
+.ig-page {
+  --paper: #111512;
+  --accent: #9ade78;
+  --accent-line: #2da736;
+  background: radial-gradient(ellipse at 86% 0%, #14231a, transparent 56rem), var(--bg);
+}
+.ig-page a:focus-visible, .ig-page button:focus-visible { outline-color: var(--accent); }
+.ig-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px max(24px, calc((100% - 1220px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: #080b09;
+}
+.ig-bar nav { display: flex; gap: clamp(14px, 3vw, 32px); font-size: 14px; color: var(--ink2); }
+.ig-page a:hover { color: var(--accent); }
+.ig-page main { max-width: 1270px; padding: 0 clamp(16px, 3vw, 30px); }
+.ig-hero { padding: clamp(30px, 5vw, 68px) 0 clamp(25px, 4vw, 48px); }
+.ig-hero .back { font-size: 14px; color: var(--ink2); display: inline-block; margin-bottom: 20px; }
+.ig-hero h1 { font-size: clamp(36px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
+.ig-hero h1 span { color: var(--accent); }
+.ig-hero p { color: var(--ink2); margin: 16px 0 0; max-width: 60ch; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics button {
+  border: 1px solid var(--line2);
+  border-radius: 100px;
+  padding: 9px 16px;
+  color: var(--ink2);
+  font-size: 14px;
+}
+.topics button[aria-pressed="true"] { border-color: var(--accent-line); color: var(--ink); background: #1d3122; }
+.topics button:hover { color: var(--ink); border-color: var(--accent); }
+.story-heading { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: baseline; margin: 24px 0 15px; }
+.story-heading h2 { font-size: clamp(22px, 3vw, 35px); line-height: 1.14; }
+.story-heading a, .buffer-sources a, .preview-nav a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.story-heading a { font-size: 14px; }
+.story-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
+.story-grid figure { margin: 0; min-width: 0; }
+.story-grid a { display: block; border-radius: 12px; }
+.story-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  border-radius: inherit;
+  border: 1px solid var(--line2);
+  background: var(--paper);
+  transition: border-color .2s, transform .2s;
+}
+.story-grid a:hover img { border-color: var(--accent); transform: translateY(-3px); }
+.story-grid figcaption { margin-top: 9px; color: var(--ink2); font: 600 15px var(--fd); }
+.ig-buffer { margin: clamp(44px, 8vw, 100px) 0 32px; border-top: 1px solid var(--line2); padding-top: 28px; }
+.ig-buffer h2 { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.1; }
+.buffer-summary { max-width: 75ch; color: var(--ink2); }
+.publish-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+.publish-options article { border: 1px solid var(--line2); border-top: 2px solid var(--accent-line); border-radius: 12px; background: var(--paper); padding: 19px; }
+.publish-options article:nth-child(2) { border-top-color: #f0820a; }
+.publish-options h3 { margin: 0; font: 600 20px var(--fd); }
+.publish-options p { color: var(--ink2); margin: 9px 0 0; }
+.buffer-sources, .ig-page footer { color: var(--ink2); font-size: 13px; }
+.ig-page footer { border-top: 1px solid var(--line); padding: 18px 0 28px; }
+#preview { width: min(94vw, 580px); max-height: 96dvh; padding: 12px; border: 1px solid var(--line2); border-radius: 14px; background: var(--paper); color: var(--ink); }
+#preview::backdrop { background: rgb(0 0 0 / 83%); backdrop-filter: blur(7px); }
+.preview-bar, .preview-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preview-bar p { margin: 0; font: 600 16px var(--fd); }
+.preview-bar button, .preview-nav button { border: 1px solid var(--line2); border-radius: 8px; padding: 6px 11px; }
+.preview-nav a { text-align: center; font-size: 13px; }
+#preview-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(96dvh - 110px); margin: 10px auto; }
+@media (max-width: 920px) { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; } }
+@media (max-width: 580px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .publish-options { grid-template-columns: 1fr; }
+  .ig-bar { padding-inline: 16px; }
+}
