@@ -40,6 +40,22 @@ let topic = 'valencia';
 let visibleIndex = 0;
 
 const imagePath = (index) => `bilder/${topic}/${looks[index][1]}.webp`;
+const originalPreviews = looks.map(([title], index) => ({ title, build: () => buildShot(index) }));
+const revisionLinks = [...document.querySelectorAll('[data-revision]')];
+const revisionPreviews = revisionLinks.map((link) => ({
+  title: link.dataset.revision,
+  feed: link.classList.contains('shot-feed'),
+  build() {
+    const shot = document.createElement('div');
+    shot.className = link.classList.contains('shot-feed') ? 'shot shot-feed' : 'shot';
+    const image = link.querySelector('img').cloneNode();
+    image.alt = 'Silvesterläufe 2026 · Wo du noch einen Startplatz bekommst';
+    image.loading = 'eager';
+    shot.append(image);
+    return shot;
+  },
+}));
+let activePreviews = originalPreviews;
 
 // Story-Bild mit angedeuteter Instagram-Oberfläche und Link-Sticker
 function buildShot(index) {
@@ -66,10 +82,18 @@ function buildShot(index) {
 }
 
 function showImage(index) {
-  visibleIndex = (index + looks.length) % looks.length;
-  previewTitle.textContent = looks[visibleIndex][0];
-  previewCount.textContent = `${visibleIndex + 1} / ${looks.length}`;
-  previewShot.replaceChildren(buildShot(visibleIndex));
+  visibleIndex = (index + activePreviews.length) % activePreviews.length;
+  const entry = activePreviews[visibleIndex];
+  previewTitle.textContent = entry.title;
+  previewCount.textContent = `${visibleIndex + 1} / ${activePreviews.length}`;
+  previewShot.classList.toggle('shot-preview-feed', Boolean(entry.feed));
+  previewShot.replaceChildren(entry.build());
+}
+
+function openPreview(entries, index) {
+  activePreviews = entries;
+  showImage(index);
+  preview.showModal();
 }
 
 function showTopic(key) {
@@ -88,8 +112,7 @@ function showTopic(key) {
     open.setAttribute('aria-label', `${name} groß ansehen`);
     open.append(buildShot(index));
     open.addEventListener('click', () => {
-      showImage(index);
-      if (preview.showModal) preview.showModal();
+      if (preview.showModal) openPreview(originalPreviews, index);
       else window.open(imagePath(index), '_blank', 'noopener');
     });
     const caption = document.createElement('figcaption');
@@ -100,6 +123,11 @@ function showTopic(key) {
   gallery.scrollLeft = 0;
 }
 
+revisionLinks.forEach((link, index) => link.addEventListener('click', (event) => {
+  if (!preview.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openPreview(revisionPreviews, index);
+}));
 topicButtons.forEach((button) => button.addEventListener('click', () => showTopic(button.dataset.topic)));
 document.querySelector('#previous').addEventListener('click', () => showImage(visibleIndex - 1));
 document.querySelector('#next').addEventListener('click', () => showImage(visibleIndex + 1));

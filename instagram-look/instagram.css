@@ -9,7 +9,7 @@ html:has(.ig-page) { scroll-snap-type: none; scroll-padding-top: 72px; backgroun
 
 /* Rahmen */
 .ig-main { max-width: 1180px; padding: 0 24px; }
-.ig-hero { padding: 120px 0 36px; }
+.ig-section.ig-hero { padding: 108px 0 48px; }
 .ig-hero h1 { font-size: clamp(36px, 6.4vw, 72px); line-height: 1; letter-spacing: -.035em; }
 .ig-hero p { margin: 16px 0 0; max-width: 52ch; font-size: clamp(16px, 2vw, 19px); color: var(--ink2); }
 .ig-section { padding: 28px 0 56px; }
@@ -23,7 +23,7 @@ html:has(.ig-page) { scroll-snap-type: none; scroll-padding-top: 72px; backgroun
 .ig-switch button[aria-pressed="true"] { background: var(--grad); color: #04110b; }
 
 .ig-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin: 26px 0 22px; }
-.ig-head h2 { font-size: clamp(22px, 2.8vw, 32px); }
+.ig-head h2, .ig-head h3 { margin: 0; font: 700 clamp(22px, 2.8vw, 32px)/1.1 var(--fd); }
 .ig-head a { font-size: 14px; font-weight: 600; color: var(--a); }
 .ig-head a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -35,8 +35,21 @@ html:has(.ig-page) { scroll-snap-type: none; scroll-padding-top: 72px; backgroun
 .look-open:hover { transform: translateY(-4px); }
 .look-open:hover .shot { border-color: var(--a); box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 30px rgba(60,240,166,.18); }
 
+/* Je Look bleiben Story und Beitrag in einer Spalte. */
+.revisions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.revision { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); }
+.revision h3 { margin: 0 0 14px; font: 700 19px/1.2 var(--fd); }
+.revision h3 span { display: block; margin-top: 4px; color: var(--ink2); font: 500 13px/1.3 var(--f); }
+.revision figure { margin: 0; }
+.revision figure + figure { margin-top: 14px; }
+.revision figcaption { margin: 0 0 5px; color: var(--ink2); font-size: 12px; }
+.revision .shot { border-radius: 10px; box-shadow: none; }
+.revision .shot:hover { border-color: var(--a); }
+#previous-heading { margin-bottom: 20px; }
+
 /* Story mit Instagram-Oberfläche */
 .shot { position: relative; container-type: inline-size; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 16px; background: #0b0d0e; border: 1px solid var(--line2); box-shadow: 0 14px 40px rgba(0,0,0,.5); transition: border-color .3s, box-shadow .3s; }
+.shot.shot-feed { aspect-ratio: 4 / 5; }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot-ui { position: absolute; inset: 0 0 auto; padding: 4cqw 4.5cqw 0; background: linear-gradient(rgba(0,0,0,.35), transparent); pointer-events: none; }
 .shot-bar { display: block; height: max(2px, .9cqw); border-radius: 2px; background: rgba(255,255,255,.95); }
@@ -74,6 +87,7 @@ html:has(.ig-page) { scroll-snap-type: none; scroll-padding-top: 72px; backgroun
 .pv-top, .pv-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 .pv-top p { margin: 0; font: 600 16px var(--fd); }
 #preview-shot { width: min(90vw, calc((100dvh - 140px) * 9 / 16)); }
+#preview-shot.shot-preview-feed { width: min(90vw, calc((100dvh - 140px) * 4 / 5)); }
 #preview-shot .shot { border-radius: 20px; }
 #preview-count { color: var(--mute); font: 600 13px var(--fd); font-variant-numeric: tabular-nums; }
 .pv-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--glass2); border: 1px solid var(--line2); font-size: 16px; transition: .2s var(--ease); }
@@ -84,16 +98,20 @@ html:has(.ig-page) { scroll-snap-type: none; scroll-padding-top: 72px; backgroun
   .looks { display: flex; gap: 14px; margin: 0 -24px; padding: 4px 24px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
   .looks::-webkit-scrollbar { display: none; }
   .look { flex: 0 0 clamp(150px, 40vw, 210px); scroll-snap-align: start; }
+  .revisions { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 43vw, 218px); grid-template-columns: none; overflow-x: auto; padding: 6px 24px 12px; margin-inline: -24px; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; }
+  .revision { scroll-snap-align: start; }
 }
 @media (max-width: 720px) {
   .ig-main { padding: 0 18px; }
   .looks { margin: 0 -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
-  .ig-hero { padding: 96px 0 24px; }
+  .ig-section.ig-hero { padding: 88px 0 32px; }
+  .revisions { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
   .ig-nav a { padding: 6px 9px; font-size: 13px; }
   .ways { grid-template-columns: 1fr; }
   .ig-switch { display: flex; border-radius: 18px; }
   .ig-switch button { flex: 1 1 auto; border-radius: 14px; }
 }
+@media (max-width: 480px) { .ig-home-link { display: none; } }
 @media (max-width: 720px) {
   .flow { flex-direction: column; align-items: flex-start; gap: 22px; }
   .flow li:not(:last-child)::after { content: "↓"; right: auto; left: 16px; top: auto; bottom: -21px; translate: none; }
